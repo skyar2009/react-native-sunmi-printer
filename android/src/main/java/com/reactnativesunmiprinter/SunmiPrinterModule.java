@@ -394,7 +394,8 @@ public class SunmiPrinterModule extends ReactContextBaseJavaModule {
     Bitmap decodedBitmap = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.length);
     int w = decodedBitmap.getWidth();
     Integer h = decodedBitmap.getHeight();
-    Bitmap scaledImage = Bitmap.createScaledBitmap(decodedBitmap, pixelWidth, (pixelWidth / w) * h, false);
+    int scaledHeight = Math.round((float) pixelWidth * h / w);
+    Bitmap scaledImage = Bitmap.createScaledBitmap(decodedBitmap, pixelWidth, scaledHeight, false);
     printerService.printBitmap(scaledImage, innerResultCallback);
   }
 
@@ -426,7 +427,8 @@ public class SunmiPrinterModule extends ReactContextBaseJavaModule {
     Bitmap decodedBitmap = BitmapFactory.decodeByteArray(decodedBytes, 0, decodedBytes.length);
 	  int w = decodedBitmap.getWidth();
     Integer h = decodedBitmap.getHeight();
-    Bitmap scaledImage = Bitmap.createScaledBitmap(decodedBitmap, pixelWidth, (pixelWidth / w) * h, false);
+    int scaledHeight = Math.round((float) pixelWidth * h / w);
+    Bitmap scaledImage = Bitmap.createScaledBitmap(decodedBitmap, pixelWidth, scaledHeight, false);
     printerService.printBitmapCustom(scaledImage, type, innerResultCallback);
   }
 
